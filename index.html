@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113c39">
+  <title>Homeagent | Find your next home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-content">
+      <a class="brand" href="#">HOME<span>AGENT</span></a>
+      <div class="intro">
+        <p class="eyebrow">A more thoughtful way to search</p>
+        <h1>Find a home that <em>fits your life.</em></h1>
+        <p>Compare properties, surroundings and public transport in one place.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <section class="panel controls" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your search</p><h2 id="search-title">Set your criteria</h2></div>
+        <span class="saved">Saved on this device</span>
+      </div>
+      <form id="search-form">
+        <label>Location <span class="hint">City, municipality or postcode</span><input name="location" type="text" placeholder="e.g. Aarhus"></label>
+        <fieldset>
+          <legend>Property type</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="types" value="house" checked> House</label>
+            <label><input type="checkbox" name="types" value="townhouse" checked> Townhouse</label>
+            <label><input type="checkbox" name="types" value="apartment" checked> Apartment</label>
+          </div>
+        </fieldset>
+        <div class="grid two">
+          <label>Maximum price <span class="hint">DKK</span><input name="maxPrice" type="number" min="0" step="1" value="5000000"></label>
+          <label>Minimum size <span class="hint">m²</span><input name="minArea" type="number" min="0" step="1" value="80"></label>
+          <label>Minimum rooms<input name="minRooms" type="number" min="0" step="0.5" value="3"></label>
+          <label>Minimum energy rating
+            <select name="minEnergy">
+              <option value="">Any rating</option><option>A2020</option><option>A2015</option><option>A2010</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+            </select>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="subheading"><span class="step">01</span><div><h3>Public transport</h3><p>Compare routes to a destination.</p></div></div>
+        <label>Destination <span class="hint">Must match the imported route data</span><input name="destination" type="text" placeholder="e.g. Copenhagen Central Station"></label>
+        <div class="grid two">
+          <label>Maximum travel time <span class="hint">minutes</span><input name="maxTravelMinutes" type="number" min="1" step="1" placeholder="Any"></label>
+          <label>Maximum changes<input name="maxTransfers" type="number" min="0" step="1" placeholder="Any"></label>
+          <label>Maximum walking distance <span class="hint">metres</span><input name="maxWalkingMeters" type="number" min="0" step="1" placeholder="Any"></label>
+        </div>
+        <p class="note">Travel time, changes and walking distance must be supplied by your data source for the selected destination and travel time. This app does not calculate routes yet.</p>
+        <div class="divider"></div>
+        <div class="subheading"><span class="step">02</span><div><h3>What matters to you?</h3><p>Adjust weights to shape your ranking. Zero excludes a factor from scoring.</p></div></div>
+        <div class="weights" id="weights">
+          <label>Price <input type="number" name="weightPrice" min="0" max="10" value="5"></label>
+          <label>Size <input type="number" name="weightArea" min="0" max="10" value="3"></label>
+          <label>Rooms <input type="number" name="weightRooms" min="0" max="10" value="2"></label>
+          <label>Energy <input type="number" name="weightEnergy" min="0" max="10" value="3"></label>
+          <label>Noise <input type="number" name="weightNoise" min="0" max="10" value="3"></label>
+          <label>Schools <input type="number" name="weightSchool" min="0" max="10" value="2"></label>
+          <label>Flood risk <input type="number" name="weightFlood" min="0" max="10" value="4"></label>
+          <label>Travel time <input type="number" name="weightTravel" min="0" max="10" value="4"></label>
+          <label>Changes <input type="number" name="weightTransfers" min="0" max="10" value="2"></label>
+          <label>Walking <input type="number" name="weightWalking" min="0" max="10" value="2"></label>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit">Search &amp; rank <span aria-hidden="true">→</span></button><button type="button" class="text-button" id="reset">Reset settings</button></div>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="source-card">
+        <div><p class="eyebrow">Data source</p><h2>Bring your listings</h2><p>Import a JSON dataset you are allowed to use. Listings stay in this browser.</p></div>
+        <label class="upload">Choose JSON file<input id="file" type="file" accept=".json,application/json"></label>
+        <button id="clear-data" class="text-button" type="button">Remove imported listings</button>
+        <p class="note">No live listing, DinGeo, environmental or transit connection is configured. <a href="README.md">See the dataset format and limitations.</a></p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="results-heading"><div><p class="eyebrow">Your shortlist</p><h2 id="results-title">Search results</h2></div><span id="result-count">Not searched yet</span></div>
+      <div id="results-list" class="results-list"><div class="empty"><span aria-hidden="true">⌂</span><h3>Your search starts here</h3><p>Import listings, set your criteria and select Search &amp; rank.</p></div></div>
+    </section>
+  </main>
+  <footer class="shell">Homeagent · Compare carefully. Scores are estimates based only on supplied data, not safety assessments.</footer>
+</body>
+</html>
